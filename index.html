@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Najdi nová spojení</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}
+(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '25624379000498281');
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=25624379000498281&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#fafafa;
+  margin:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  padding:18px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.07);
+  text-align:center;
+}
+
+.progress{
+  width:100%;
+  height:10px;
+  background:#ddd;
+  border-radius:8px;
+  margin-bottom:15px;
+  overflow:hidden;
+}
+
+.bar{
+  height:10px;
+  width:0%;
+  background:#ff3377;
+  transition:0.3s;
+}
+
+h2{
+  color:#ff3377;
+  font-size:1.9rem;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:1.1rem;
+  color:#444;
+}
+
+button{
+  width:100%;
+  padding:18px;
+  font-size:1.2rem;
+  font-weight:bold;
+  background:#ff3377;
+  color:#fff;
+  border:none;
+  border-radius:40px;
+  margin-top:12px;
+  cursor:pointer;
+}
+
+button.secondary{
+  background:#fff;
+  color:#ff3377;
+  border:2px solid #ff3377;
+}
+
+.trust{
+  font-size:0.9rem;
+  color:#777;
+  margin-top:10px;
+}
+
+.step{display:none;}
+.active{display:block;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<div class="card">
+
+<div id="step1" class="step active">
+  <h2>Je ti více než 18 let?</h2>
+  <button onclick="nextStep(2)">Ano</button>
+  <button class="secondary" onclick="showBlocked()">Ne</button>
+  <div class="trust">Bez spamu • Zdarma registrace • Bezpečná komunita</div>
+</div>
+
+<div id="step2" class="step">
+  <h2>Co hledáš?</h2>
+  <button onclick="nextStep(3)">Nová seznámení</button>
+  <button class="secondary" onclick="nextStep(3)">Chat a flirt</button>
+</div>
+
+<div id="step3" class="step">
+  <h2>Vyhledáváme dostupné profily…</h2>
+  <p>Prosím čekej chvíli.</p>
+</div>
+
+<div id="step4" class="step">
+  <h2>🔥 Našli jsme <span id="count">5</span> aktivních členů!</h2>
+  <p>Klikni níže a zobraz profily:</p>
+  <a id="ctaBtn" href="#" onclick="fbq('track','Lead');">
+    <button>ZOBRAZIT TEĎ</button>
+  </a>
+</div>
+
+<div id="blocked" class="step">
+  <h2>Přístup odepřen</h2>
+  <p>Tato platforma je určena pouze pro osoby starší 18 let.</p>
+</div>
+
+</div>
+</div>
+
+<script>
+let currentStep = 1;
+const randomNumber = Math.floor(Math.random()*6)+4;
+
+function updateBar(step){
+  document.getElementById("bar").style.width = (step*25)+"%";
+}
+
+function nextStep(step){
+  document.getElementById("step"+currentStep).classList.remove("active");
+  currentStep = step;
+  document.getElementById("step"+currentStep).classList.add("active");
+  updateBar(step);
+
+  if(step === 3){
+    setTimeout(function(){
+      fbq('track','ViewContent');
+
+      document.getElementById("step3").classList.remove("active");
+      document.getElementById("step4").classList.add("active");
+      updateBar(4);
+      document.getElementById("count").innerText = randomNumber;
+
+    },2000);
+  }
+}
+
+function showBlocked(){
+  document.getElementById("step"+currentStep).classList.remove("active");
+  document.getElementById("blocked").classList.add("active");
+  document.getElementById("bar").style.width = "25%";
+}
+
+// tracking params
+const params = new URLSearchParams(window.location.search);
+const sub1 = params.get('sub1') || '';
+const sub2 = params.get('sub2') || '';
+const sub3 = params.get('sub3') || '';
+const sub4 = params.get('sub4') || '';
+
+document.getElementById("ctaBtn").href =
+"https://t.datsk11.com/402613/5528?aff_sub5=SF_006OG000004lmDN"
++"&aff_sub="+encodeURIComponent(sub1)
++"&aff_sub2="+encodeURIComponent(sub2)
++"&aff_sub3="+encodeURIComponent(sub3)
++"&aff_sub4="+encodeURIComponent(sub4);
+
+</script>
+
+</body>
+</html>
