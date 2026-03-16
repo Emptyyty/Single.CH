@@ -8,25 +8,25 @@
 
 <!-- Meta Pixel Code -->
 <script>
-  !function(f,b,e,v,n,t,s){
-    if(f.fbq)return;
-    n=f.fbq=function(){
-      n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments);
-    };
-    if(!f._fbq)f._fbq=n;
-    n.push=n;
-    n.loaded=!0;
-    n.version='2.0';
-    n.queue=[];
-    t=b.createElement(e);
-    t.async=!0;
-    t.src=v;
-    s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s);
-  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+!function(f,b,e,v,n,t,s){
+  if(f.fbq)return;
+  n=f.fbq=function(){
+    n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments);
+  };
+  if(!f._fbq)f._fbq=n;
+  n.push=n;
+  n.loaded=!0;
+  n.version='2.0';
+  n.queue=[];
+  t=b.createElement(e);
+  t.async=!0;
+  t.src=v;
+  s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s);
+}(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
 
-  fbq('init', '1474589946803231');
-  fbq('track', 'PageView');
+fbq('init', '1474589946803231');
+fbq('track', 'PageView');
 </script>
 
 <noscript>
@@ -155,16 +155,16 @@ button.secondary{
 
     <div id="step1" class="step active">
       <h2>Je ti více než 18 let?</h2>
-      <button onclick="nextStep(2)">Ano</button>
-      <button class="secondary" onclick="showBlocked()">Ne</button>
+      <button type="button" onclick="nextStep(2)">Ano</button>
+      <button type="button" class="secondary" onclick="showBlocked()">Ne</button>
       <div class="trust">Bez spamu • Zdarma registrace • Bezpečná komunita</div>
     </div>
 
     <div id="step2" class="step">
       <h2>Jaký typ seznámení tě zajímá?</h2>
-      <button onclick="nextStep(3)">Nové známosti</button>
-      <button onclick="nextStep(3)">Nezávazné setkání</button>
-      <button class="secondary" onclick="nextStep(3)">Jen chat</button>
+      <button type="button" onclick="nextStep(3)">Nové známosti</button>
+      <button type="button" onclick="nextStep(3)">Nezávazné setkání</button>
+      <button type="button" class="secondary" onclick="nextStep(3)">Jen chat</button>
     </div>
 
     <div id="step3" class="step">
@@ -179,9 +179,7 @@ button.secondary{
 
       <div class="info-chip">Nové profily se právě aktualizují</div>
 
-      <a id="ctaBtn" href="#" onclick="fbq('track','Lead');">
-        <button>ZOBRAZIT PROFILY</button>
-      </a>
+      <button type="button" id="ctaBtn">ZOBRAZIT PROFILY</button>
 
       <div class="trust">Registrace trvá méně než 30 sekund</div>
     </div>
@@ -205,9 +203,13 @@ function updateBar(step){
 }
 
 function nextStep(step){
-  document.getElementById("step" + currentStep).classList.remove("active");
+  const currentEl = document.getElementById("step" + currentStep);
+  const nextEl = document.getElementById("step" + step);
+
+  if(currentEl) currentEl.classList.remove("active");
+  if(nextEl) nextEl.classList.add("active");
+
   currentStep = step;
-  document.getElementById("step" + currentStep).classList.add("active");
   updateBar(step);
 
   if(step === 3){
@@ -225,7 +227,9 @@ function nextStep(step){
 }
 
 function showBlocked(){
-  document.getElementById("step" + currentStep).classList.remove("active");
+  const currentEl = document.getElementById("step" + currentStep);
+  if(currentEl) currentEl.classList.remove("active");
+
   document.getElementById("blocked").classList.add("active");
   document.getElementById("bar").style.width = "25%";
 }
@@ -250,12 +254,22 @@ const sub2 = params.get('sub2') || '';
 const sub3 = params.get('sub3') || '';
 const sub4 = params.get('sub4') || '';
 
-document.getElementById("ctaBtn").href =
-  "https://t.datsk11.com/402613/5528?aff_sub5=SF_006OG000004lmDN" +
+const redirectURL =
+  "https://t.crdtg2.com/402613/5528?aff_sub5=SF_006OG000004lmDN" +
   "&aff_sub=" + encodeURIComponent(sub1) +
   "&aff_sub2=" + encodeURIComponent(sub2) +
   "&aff_sub3=" + encodeURIComponent(sub3) +
   "&aff_sub4=" + encodeURIComponent(sub4);
+
+document.getElementById("ctaBtn").addEventListener("click", function(){
+  try {
+    fbq('track', 'Lead');
+  } catch (e) {}
+
+  setTimeout(function(){
+    window.location.href = redirectURL;
+  }, 150);
+});
 </script>
 
 </body>
